@@ -1,7 +1,26 @@
-It's confusing to map the lib filename to Visual C++'s internal version.
+Why we  map the lib filename to Visual C++'s internal version instead of public version?
 
-*Because the lib file is used by a newbie who even does NOT know "internal version"*
+Will this confuse the newbie?
 
+***
+
+Answer from Qi:
+
+Alexander Qi, [21.06.17 14:28]
+
+pragma comment linker 是告诉 msvc 的
+
+
+Nathan Cui, [21.06.17 14:32]
+
+可以理解为只要包含了msvc.h，那么vc会自动链接xxx.lib文件，无需在工程项目属性中指定了对吗？
+
+
+Alexander Qi, [21.06.17 14:32]
+
+是
+
+***
 
 	#if _MSC_VER == 1400 // Visual C++ 2005
 	#    ifdef _DEBUG
